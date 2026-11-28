@@ -1,0 +1,51 @@
+/*
+ * Styles carried over from the MVC app (wwwroot/scss/site.scss and form.scss).
+ * Bootstrap 4.5.2 provides the card, navbar and alert look; PrimeReact uses
+ * its Bootstrap 4 theme so the controls match.
+ */
+
+body {
+  background-color: #fff;
+}
+
+/* .principalCard */
+.principal-card {
+  width: 100%;
+  font-size: 14px;
+}
+
+/* .principalCard-title */
+.principal-card .card-title {
+  margin-bottom: 0;
+}
+
+/* .section-buttongroup */
+.section-buttongroup {
+  margin-bottom: 0.5rem;
+}
+
+/* .section-grid */
+.section-grid {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* .CreateCard-form */
+.create-form {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* Keep PrimeReact controls at the same font size as the rest of the page. */
+.principal-card .p-component,
+.p-dialog .p-component {
+  font-size: 14px;
+}

@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = Viajemos.Test.ApiGateway
+build_property.ProjectDir = /Users/edwinborda/Documentos/Proyectos/personal/USabana/DevOps/viajemostest/Viajemos.Test.ApiGateway/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

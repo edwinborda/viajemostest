@@ -1,0 +1,33 @@
+{
+  "name": "viajemos-test-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Viajemos front end (Editorials and Books) built with Next.js, React and PrimeReact.",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bootstrap": "4.5.2",
+    "next": "14.2.35",
+    "primeicons": "7.0.0",
+    "primereact": "10.9.9",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.35",
+    "typescript": "^5.5.0"
+  }
+}
