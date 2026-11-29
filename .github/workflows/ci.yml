@@ -61,6 +61,7 @@ jobs:
       - uses: SonarSource/sonarqube-scan-action@v8
         with:
           args: >
+            -X
             -Dsonar.organization=${{ steps.auth-frontend.outputs.organization }}
             -Dsonar.projectKey=${{ steps.auth-frontend.outputs.project-key }}
         
