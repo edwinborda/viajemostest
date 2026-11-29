@@ -55,7 +55,7 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@v7
         with:
              args: >
-                -Dsonar.projectKey=edwinbord
+                -Dsonar.projectKey=edwinborda
                 -Dsonar.organization=edwinborda
         
         
