@@ -57,7 +57,7 @@ jobs:
       - uses: SonarSource/sonarqube-auth-action@v1
         id: auth-frontend
         with:
-          project-key: edwinborda
+          project-key: viajemostest
       - uses: SonarSource/sonarqube-scan-action@v8
         with:
           args: >
