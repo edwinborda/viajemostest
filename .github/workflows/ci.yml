@@ -11,9 +11,6 @@ jobs:
   backend:
     name: Build .NET solution
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write # lets the job request a GitHub OIDC token
-      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -50,12 +47,15 @@ jobs:
   sonarqubeScan:
     name: SonarQubeScan1
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - uses: SonarSource/sonarqube-auth-action@v1
-        id: edwinborda
+        id: auth-frontend
         with:
           project-key: edwinborda
       - uses: SonarSource/sonarqube-scan-action@v8
