@@ -11,6 +11,9 @@ jobs:
   backend:
     name: Build .NET solution
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets the job request a GitHub OIDC token
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
