@@ -54,9 +54,9 @@ jobs:
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v7
         with:
-             args: >
-                -Dsonar.projectKey=edwinborda
-                -Dsonar.organization=edwinborda
+          args: >
+            -Dsonar.organization=${{ steps.auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
         
         
         
