@@ -1,0 +1,11 @@
+.git
+.github
+.vs
+**/bin
+**/obj
+**/node_modules
+**/.next
+**/.env*
+**/appsettings*.json
+**/C:
+**/*.tsbuildinfo

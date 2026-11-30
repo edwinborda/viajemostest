@@ -13,7 +13,9 @@ namespace Viajemos.Test.ApiGateway
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>
             Host.CreateDefaultBuilder(args)
-                .ConfigureAppConfiguration((_, config) => config.AddJsonFile("ocelot.json", optional: false, reloadOnChange: true))
+                .ConfigureAppConfiguration((_, config) => config
+                    .AddJsonFile("ocelot.json", optional: false, reloadOnChange: true)
+                    .AddEnvironmentVariables())
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder.UseStartup<Startup>();
