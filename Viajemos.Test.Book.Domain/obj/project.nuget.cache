@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "Fb/li25G3wrzVUdz/qBdDQVn+v041/OFM7VwsF69YNGi3UbMdPQmVe32izW2Cr8/ASp1gVVbA56fkR4swGjkvw==",
+  "dgSpecHash": "4q8inqbiHgg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\ebordas\\source\\repos\\Viajemos.Test\\Viajemos.Test.Book.Domain\\Viajemos.Test.Book.Domain.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "/Users/edwinborda/Documentos/Proyectos/personal/USabana/DevOps/viajemostest/Viajemos.Test.Book.Domain/Viajemos.Test.Book.Domain.csproj",
+  "expectedPackageFiles": [
+    "/Users/edwinborda/.nuget/packages/microsoft.netcore.app.ref/3.1.0/microsoft.netcore.app.ref.3.1.0.nupkg.sha512",
+    "/Users/edwinborda/.nuget/packages/microsoft.aspnetcore.app.ref/3.1.10/microsoft.aspnetcore.app.ref.3.1.10.nupkg.sha512"
+  ],
   "logs": []
 }

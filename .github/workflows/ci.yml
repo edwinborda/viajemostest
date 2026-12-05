@@ -3,9 +3,13 @@ name: CI
 on:
   push:
     branches: [ "master"]
+    paths-ignore:
+        - 'k8s/**'
+        - '.github/workflows/ci.yml'
 
 permissions:
-  contents: read
+  contents: write
+  packages: write
 
 jobs:
   backend:
@@ -20,7 +24,6 @@ jobs:
         run: dotnet restore Viajemos.Test.sln
       - name: Build
         run: dotnet build Viajemos.Test.sln --configuration Release --no-restore
-
   frontend:
     name: Check and build Next.js
     runs-on: ubuntu-latest
@@ -61,5 +64,66 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  build-docker:
+    name: Build Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve code
+        uses: actions/checkout@v4
+      - name: Log in to Github Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.PERSONAL_TOKEN }}
+      - name: Set image name and tag
+        id: meta
+        run: |
+          IMAGE_NAME=$(echo "ghcr.io/${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          SHORT_SHA=${GITHUB_SHA::7}
+          echo "image_name=$IMAGE_NAME" >> $GITHUB_OUTPUT
+          echo "tag=$SHORT_SHA" >> $GITHUB_OUTPUT
+      - name: Build Docker image api gateway
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: Viajemos.Test.ApiGateway/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-apigateway:${{ steps.meta.outputs.tag }},
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-apigateway:latest
+      - name: Build Docker image API
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: Viajemos.Test.Book.API/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-book-api:${{ steps.meta.outputs.tag }},
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-book-api:latest
+
+      - name: Build Docker image web
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: Viajemos.Test.Web/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-web:${{ steps.meta.outputs.tag }},
+            ${{ steps.meta.outputs.image_name }}/viajemos-test-web:latest
+      - name: Set tag in k8s manifests
+        run: |
+          sed -i "s|image: ghcr.io/.*/viajemos-test-apigateway:.*|image: ${{ steps.meta.outputs.image_name }}/viajemos-test-apigateway:${{ steps.meta.outputs.tag }}|" k8s/deployment-apigateway.yaml
+          sed -i "s|image: ghcr.io/.*/viajemos-test-book-api:.*|image: ${{ steps.meta.outputs.image_name }}/viajemos-test-book-api:${{ steps.meta.outputs.tag }}|" k8s/deployment-book-api.yaml
+          sed -i "s|image: ghcr.io/.*/viajemos-test-web:.*|image: ${{ steps.meta.outputs.image_name }}/viajemos-test-web:${{ steps.meta.outputs.tag }}|" k8s/deployment-web.yaml
+        
+      - name: Save changes same repo for argo
+        run: |
+          git config --global user.name "${{ github.actor }}"
+          git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+          git add k8s/deployment-apigateway.yaml k8s/deployment-book-api.yaml k8s/deployment-web.yaml
+          git commit -m "Update k8s manifests with new image tags"
+          git push
+      
         
         

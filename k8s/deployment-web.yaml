@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viajemos-test-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: viajemos-test-web
+  template:
+    metadata:
+      labels:
+        app: viajemos-test-web
+    spec:
+      containers:
+        - name: viajemos-test-web
+          image: ghcr.io/edwinborda/viajemos-test-web:latest
+          ports:
+            - containerPort: 8080

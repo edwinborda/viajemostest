@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: viajemos-test-book-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: viajemos-test-book-api
+  template:
+    metadata:
+      labels:
+        app: viajemos-test-book-api
+    spec:
+      containers:
+        - name: viajemos-test-book-api
+          image: ghcr.io/edwinborda/viajemos-test-book-api:latest
+          ports:
+            - containerPort: 8080

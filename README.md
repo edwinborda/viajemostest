@@ -68,3 +68,19 @@ for details.
 
 **Note:** .NET Core 3.1 is out of support. The gateway does not configure
 authentication or authorization; review security before exposing the services.
+
+## Jenkins image pipeline
+
+The [Jenkinsfile](./Jenkinsfile) checks out the configured repository revision,
+builds the Book API, gateway and frontend Docker images for Linux AMD64, and
+pushes them to Azure Container Registry (ACR). Images are tagged with the full
+Git commit SHA; this pipeline does not deploy them.
+
+Configure a Jenkins Pipeline or Multibranch Pipeline from this repository and
+run it on a Linux agent with Git, Docker and access to a Docker daemon and ACR.
+Set the `ACR_LOGIN_SERVER` build parameter to the registry's login server, such
+as `myregistry.azurecr.io`. Create a Jenkins username/password credential named
+`acr-push-credentials`: use an Azure service principal's application (client)
+ID as the username and its secret as the password, and grant it permission to
+push to the registry (for example, the `AcrPush` role). Keep the credential
+in Jenkins, not in the repository.
