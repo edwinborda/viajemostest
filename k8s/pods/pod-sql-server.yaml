@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: sql-server
+  namespace: viajemos
   labels:
     app: sql-server
 spec:

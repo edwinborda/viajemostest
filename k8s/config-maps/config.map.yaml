@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: viajemos-config
+  namespace: viajemos
+data:
+  ConnectionStrings__conn: "Server=viajemos-bd,1433;Database=Viajemos;User=sa;Password=Aforo255#2019;TrustServerCertificate=true"

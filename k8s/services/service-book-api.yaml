@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: viajemos-book-api
+  namespace: viajemos
 spec:
   ports:
     - protocol: TCP
