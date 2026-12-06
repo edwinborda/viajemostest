@@ -81,6 +81,13 @@ namespace Viajemos.Test.Book.API
                 app.UseDeveloperExceptionPage();
             }
 
+            using (var scope = app.ApplicationServices.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<Context>();
+                db.Database.Migrate();   // crea la BD + aplica migraciones
+            }
+            
+
             app.UseRouting();
             app.UseSwagger();
             app.UseSwaggerUI(c =>

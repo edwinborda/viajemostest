@@ -5,8 +5,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 49430
+          "Host": "viajemos-book-api",
+          "Port": 8089
         }
       ],
       "UpstreamPathTemplate": "/api/v1/editorials",
@@ -17,8 +17,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 49430
+          "Host": "viajemos-book-api",
+          "Port": 8089
         }
       ],
       "UpstreamPathTemplate": "/api/v1/books",
@@ -29,8 +29,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 49430
+          "Host": "viajemos-book-api",
+          "Port": 8089
         }
       ],
       "UpstreamPathTemplate": "/api/v1/authors",
@@ -38,6 +38,6 @@
     }
   ],
   "GlobalConfiguration": {
-    "BaseUrl": "http://localhost:5001"
+    "BaseUrl": "http://viajemos-apigateway:8088"
   }
 }
