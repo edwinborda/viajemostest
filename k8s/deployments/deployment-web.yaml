@@ -18,3 +18,9 @@ spec:
           image: ghcr.io/edwinborda/viajemostest/viajemos-test-web:latest
           ports:
             - containerPort: 8080
+          env:
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: viajemos-config
+                  key: API_BASE_URL
