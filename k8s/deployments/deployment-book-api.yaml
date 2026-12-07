@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: viajemos-test-book-api
-          image: ghcr.io/edwinborda/viajemostest/viajemos-test-book-api:218144a
+          image: ghcr.io/edwinborda/viajemostest/viajemos-test-book-api:c172454
           ports:
             - containerPort: 8080
           env:
