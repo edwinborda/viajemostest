@@ -25,32 +25,30 @@ export const options = {
   },
 };
 
-const BASE_URL = 'http://viajemostest-web:9090';
+// API Gateway (Ocelot) -> book-api, que es el servicio que expone /metrics.
+// Desde fuera del clúster: k6 run -e BASE_URL=http://<IP-externa>:8088 k6/load-test.js
+const BASE_URL = __ENV.BASE_URL || 'http://viajemos-apigateway.viajemos.svc:8088';
 
 // ─── ESCENARIO PRINCIPAL ───────────────────────────────────────────
 export default function () {
-  // 70% tráfico normal
-  const r1 = http.get(`${BASE_URL}/api/editorial?ms=100`);
-  check(r1, { 'editorial 200': (r) => r.status === 200 });
+  const r1 = http.get(`${BASE_URL}/api/v1/editorials`);
+  check(r1, { 'editorials 200': (r) => r.status === 200 });
   errorRate.add(r1.status !== 200);
   latencyTrend.add(r1.timings.duration);
 
   sleep(0.5);
 
-  // 20% tráfico lento
-  const r2 = http.get(`${BASE_URL}/api/editorial?ms=400`);
-  check(r2, { 'editorial slow 200': (r) => r.status === 200 });
+  const r2 = http.get(`${BASE_URL}/api/v1/books`);
+  check(r2, { 'books 200': (r) => r.status === 200 });
   errorRate.add(r2.status !== 200);
   latencyTrend.add(r2.timings.duration);
 
   sleep(0.5);
 
-  // 10% errores simulados
-  if (Math.random() < 0.1) {
-    const r3 = http.get(`${BASE_URL}/api/editorial?ms=100&fail=true`);
-    check(r3, { 'editorial error 500': (r) => r.status === 500 });
-    errorRate.add(r3.status !== 500);
-  }
+  const r3 = http.get(`${BASE_URL}/api/v1/authors`);
+  check(r3, { 'authors 200': (r) => r.status === 200 });
+  errorRate.add(r3.status !== 200);
+  latencyTrend.add(r3.timings.duration);
 
   sleep(1);
 }

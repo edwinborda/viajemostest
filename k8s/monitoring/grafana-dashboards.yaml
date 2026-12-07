@@ -1,0 +1,147 @@
+# Dashboard de SLIs aprovisionado en Grafana.
+# Generado a partir de /dashboard.json: si cambias uno, actualiza el otro.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoreo
+data:
+  slis-viajemos.json: |
+    {
+      "uid": "slis-viajemos",
+      "title": "SLIs - viajemos",
+      "tags": ["viajemos", "slo"],
+      "timezone": "browser",
+      "schemaVersion": 39,
+      "refresh": "10s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        {
+          "id": 1,
+          "type": "stat",
+          "title": "Disponibilidad (SLO >= 99.5%)",
+          "gridPos": { "x": 0, "y": 0, "w": 8, "h": 5 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit",
+              "decimals": 2,
+              "thresholds": { "mode": "absolute", "steps": [
+                { "color": "red", "value": null },
+                { "color": "green", "value": 0.995 }
+              ] }
+            }
+          },
+          "targets": [{
+            "refId": "A",
+            "expr": "sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\",code!~\"5..\"}[5m])) / sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\"}[5m]))"
+          }]
+        },
+        {
+          "id": 2,
+          "type": "stat",
+          "title": "Tasa de errores 5xx (SLO < 0.5%)",
+          "gridPos": { "x": 8, "y": 0, "w": 8, "h": 5 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit",
+              "decimals": 2,
+              "thresholds": { "mode": "absolute", "steps": [
+                { "color": "green", "value": null },
+                { "color": "red", "value": 0.005 }
+              ] }
+            }
+          },
+          "targets": [{
+            "refId": "A",
+            "expr": "(sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\",code=~\"5..\"}[5m])) or vector(0)) / sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\"}[5m]))"
+          }]
+        },
+        {
+          "id": 3,
+          "type": "stat",
+          "title": "Latencia p95 (SLO < 500 ms)",
+          "gridPos": { "x": 16, "y": 0, "w": 8, "h": 5 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "decimals": 3,
+              "thresholds": { "mode": "absolute", "steps": [
+                { "color": "green", "value": null },
+                { "color": "red", "value": 0.5 }
+              ] }
+            }
+          },
+          "targets": [{
+            "refId": "A",
+            "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{app=\"viajemos-test-book-api\",controller!=\"\"}[5m])))"
+          }]
+        },
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "SLI #1 — Requests/seg por código HTTP",
+          "gridPos": { "x": 0, "y": 5, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": { "defaults": { "unit": "reqps" } },
+          "targets": [{
+            "refId": "A",
+            "expr": "sum by (code) (rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\"}[1m]))",
+            "legendFormat": "{{code}}"
+          }]
+        },
+        {
+          "id": 5,
+          "type": "timeseries",
+          "title": "SLI #2 — Latencia p50 / p95 / p99",
+          "gridPos": { "x": 12, "y": 5, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": { "defaults": { "unit": "s" } },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{app=\"viajemos-test-book-api\",controller!=\"\"}[1m])))",
+              "legendFormat": "p50"
+            },
+            {
+              "refId": "B",
+              "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{app=\"viajemos-test-book-api\",controller!=\"\"}[1m])))",
+              "legendFormat": "p95"
+            },
+            {
+              "refId": "C",
+              "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{app=\"viajemos-test-book-api\",controller!=\"\"}[1m])))",
+              "legendFormat": "p99"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "type": "timeseries",
+          "title": "SLI #3 — Disponibilidad en el tiempo",
+          "gridPos": { "x": 0, "y": 13, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0.9, "max": 1 } },
+          "targets": [{
+            "refId": "A",
+            "expr": "sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\",code!~\"5..\"}[1m])) / sum(rate(http_requests_received_total{app=\"viajemos-test-book-api\",controller!=\"\"}[1m]))",
+            "legendFormat": "disponibilidad"
+          }]
+        },
+        {
+          "id": 7,
+          "type": "timeseries",
+          "title": "Pods del book-api activos (up)",
+          "gridPos": { "x": 12, "y": 13, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "fieldConfig": { "defaults": { "min": 0, "decimals": 0 } },
+          "targets": [{
+            "refId": "A",
+            "expr": "sum(up{app=\"viajemos-test-book-api\"})",
+            "legendFormat": "pods up"
+          }]
+        }
+      ]
+    }

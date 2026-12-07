@@ -71,36 +71,45 @@ data:
     groups:
       - name: lab-devsecops
         rules:
-          - alert: ApiGatewayCaido
-            expr: up{app="viajemos-test-apigateway"} == 0
-            for: 1m
-            labels: { severity: critical }
-            annotations:
-              summary: "Un pod del api-gateway no responde en {{ $labels.pod }}"
+          # Solo el book-api expone /metrics; gateway, web y BD no están instrumentados.
           - alert: BackendCaido
             expr: up{app="viajemos-test-book-api"} == 0
             for: 1m
             labels: { severity: critical }
             annotations:
               summary: "Un pod del backend no responde en {{ $labels.pod }}"
-          - alert: WebCaido
-            expr: up{app="viajemos-test-web"} == 0
-            for: 1m
-            labels: { severity: critical }
-            annotations:
-              summary: "Un pod del web no responde en {{ $labels.pod }}"
-          - alert: BdCaido
-            expr: up{app="sql-server"} == 0
-            for: 1m
-            labels: { severity: critical }
-            annotations:
-              summary: "Un pod de la base de datos no responde en {{ $labels.pod }}"
-          - alert: TasaErrores5xxAlta
-            expr: sum(rate(http_requests_received_total{code=~"5.."}[2m])) / sum(rate(http_requests_received_total[2m])) > 0.05
+          - alert: BackendSinMetricas
+            expr: absent(up{app="viajemos-test-book-api"})
             for: 2m
-            labels: { severity: warning }
+            labels: { severity: critical }
             annotations:
-              summary: "Más del 5% de las respuestas del backend son 5xx"
+              summary: "Prometheus no encuentra ningún pod del backend para scrapear"
+      # SLOs del book-api. controller!="" excluye los scrapes de /metrics.
+      - name: slo-viajemos
+        rules:
+          - alert: SLODisponibilidadBaja
+            expr: |
+              sum(rate(http_requests_received_total{app="viajemos-test-book-api",controller!="",code!~"5.."}[5m]))
+                / sum(rate(http_requests_received_total{app="viajemos-test-book-api",controller!=""}[5m])) < 0.995
+            for: 1m
+            labels: { severity: critical, slo: disponibilidad }
+            annotations:
+              summary: "Disponibilidad del backend por debajo del 99.5%"
+          - alert: SLOTasaErroresAlta
+            expr: |
+              sum(rate(http_requests_received_total{app="viajemos-test-book-api",controller!="",code=~"5.."}[5m]))
+                / sum(rate(http_requests_received_total{app="viajemos-test-book-api",controller!=""}[5m])) > 0.005
+            for: 1m
+            labels: { severity: warning, slo: errores }
+            annotations:
+              summary: "Más del 0.5% de las respuestas del backend son 5xx"
+          - alert: SLOLatenciaP95Alta
+            expr: |
+              histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{app="viajemos-test-book-api",controller!=""}[5m]))) > 0.5
+            for: 1m
+            labels: { severity: warning, slo: latencia }
+            annotations:
+              summary: "La latencia p95 del backend supera 500 ms"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -158,10 +167,26 @@ data:
     apiVersion: 1
     datasources:
       - name: Prometheus
+        uid: prometheus
         type: prometheus
         access: proxy
         url: http://prometheus.monitoreo.svc:9091
         isDefault: true
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  namespace: monitoreo
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: viajemos
+        folder: Viajemos
+        type: file
+        options:
+          path: /var/lib/grafana/dashboards
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -194,10 +219,20 @@ spec:
           volumeMounts:
             - name: datasources
               mountPath: /etc/grafana/provisioning/datasources
+            - name: dashboard-provider
+              mountPath: /etc/grafana/provisioning/dashboards
+            - name: dashboards
+              mountPath: /var/lib/grafana/dashboards
       volumes:
         - name: datasources
           configMap:
             name: grafana-datasources
+        - name: dashboard-provider
+          configMap:
+            name: grafana-dashboard-provider
+        - name: dashboards
+          configMap:
+            name: grafana-dashboards  # definido en grafana-dashboards.yaml
 ---
 apiVersion: v1
 kind: Service
