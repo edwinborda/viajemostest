@@ -17,6 +17,6 @@ spec:
     spec:
       containers:
         - name: viajemos-test-apigateway
-          image: ghcr.io/edwinborda/viajemostest/viajemos-test-apigateway:c172454
+          image: ghcr.io/edwinborda/viajemostest/viajemos-test-apigateway:9ba2c1b
           ports:
             - containerPort: 8080
