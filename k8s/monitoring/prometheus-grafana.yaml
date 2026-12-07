@@ -96,7 +96,7 @@ data:
             annotations:
               summary: "Un pod de la base de datos no responde en {{ $labels.pod }}"
           - alert: TasaErrores5xxAlta
-            expr: sum(rate(http_requests_total{status=~"5.."}[2m])) / sum(rate(http_requests_total[2m])) > 0.05
+            expr: sum(rate(http_requests_received_total{code=~"5.."}[2m])) / sum(rate(http_requests_received_total[2m])) > 0.05
             for: 2m
             labels: { severity: warning }
             annotations:
@@ -123,7 +123,7 @@ spec:
             - --config.file=/etc/prometheus/prometheus.yml
             - --storage.tsdb.retention.time=6h
           ports:
-            - containerPort: 9091
+            - containerPort: 9090   # Prometheus escucha en 9090; Service publica 9091 -> 9090
           resources:
             requests: { cpu: 50m, memory: 128Mi }
             limits:   { cpu: 300m, memory: 384Mi }

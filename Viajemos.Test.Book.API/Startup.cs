@@ -10,6 +10,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
+using Prometheus;
 using Viajemos.Test.Book.API.Application.Models;
 using Viajemos.Test.Book.API.Application.Validators;
 using Viajemos.Test.Book.API.Infraestructure;
@@ -89,6 +90,7 @@ namespace Viajemos.Test.Book.API
             
 
             app.UseRouting();
+            app.UseHttpMetrics();   // métricas HTTP de ASP.NET Core
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
@@ -97,6 +99,7 @@ namespace Viajemos.Test.Book.API
 
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapMetrics();   // expone /metrics para Prometheus
                 endpoints.MapDefaultControllerRoute();
             });
         }
