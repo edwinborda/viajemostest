@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: viajemos-web
   namespace: viajemos
+  labels:
+    app: viajemos-test-web
 spec:
   ports:
     - protocol: TCP

@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: viajemos-book-api
   namespace: viajemos
+  labels:
+    app: viajemos-test-book-api
 spec:
   ports:
     - protocol: TCP
