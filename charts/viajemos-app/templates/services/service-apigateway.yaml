@@ -8,7 +8,7 @@ metadata:
 spec:
   ports:
     - protocol: TCP
-      port: {{ .Values.service.port }}
+      port: {{ .Values.service.port.apigateway }}
       targetPort: {{ .Values.service.targetPort }}
   selector:
     app: {{ .Release.Name }}-apigateway
