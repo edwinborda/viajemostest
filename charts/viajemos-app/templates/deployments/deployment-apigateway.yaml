@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-apigateway
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Release.Name }}-apigateway
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-apigateway
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-apigateway
+    spec:
+      containers:
+        - name: {{ .Release.Name }}-apigateway
+          image: {{ .Values.image.repository }}/{{ .Release.Name }}-apigateway:{{ .Values.image.tag }}
+          ports:
+            - containerPort: {{ .Values.service.port }}

@@ -1,0 +1,32 @@
+name: Empaquetar y Subir Helm Chart
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'charts/viajemos-app/**'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Validar y empaquetar Chart (.tgz)
+        run: |
+          helm lint ./charts/viajemos-app
+          helm package ./charts/viajemos-app -d ./dist
+
+      - name: Iniciar sesión en GHCR
+        run: |
+          echo "${{ secrets.PERSONAL_TOKEN }}" | helm registry login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Subir paquete a GHCR
+        run: |
+          PAQUETE=$(ls ./dist/*.tgz)
+          helm push "$PAQUETE" oci://ghcr.io/${{ github.repository_owner }}/charts
