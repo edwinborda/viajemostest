@@ -5,7 +5,9 @@ on:
     branches: [ "master"]
     paths-ignore:
         - 'k8s/**'
+        - 'charts/**'
         - '.github/workflows/ci.yml'
+        - '.github/workflows/ci-helm.yml'
 
 permissions:
   contents: write

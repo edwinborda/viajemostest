@@ -5,7 +5,9 @@ on:
     branches: [ "master"]
     paths-ignore:
         - 'k8s/**'
+        - 'charts/**'
         - '.github/workflows/ci.yml'
+        - '.github/workflows/ci-helm.yml'
 
 permissions:
   contents: write
@@ -111,7 +113,7 @@ jobs:
           tags: |
             ${{ steps.meta.outputs.image_name }}/viajemos-test-web:${{ steps.meta.outputs.tag }},
             ${{ steps.meta.outputs.image_name }}/viajemos-test-web:latest
-            
+
       - name: Set tag in k8s manifests
         run: |
           sed -i "s|image: ghcr.io/.*/viajemos-test-apigateway:.*|image: ${{ steps.meta.outputs.image_name }}/viajemos-test-apigateway:${{ steps.meta.outputs.tag }}|" k8s/deployments/deployment-apigateway.yaml
