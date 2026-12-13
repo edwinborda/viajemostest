@@ -18,6 +18,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <AppProviders>{children}</AppProviders>
       </body>
+      <footer>
+        <p>&copy; 2024 Viajemos</p>
+        <p>Jorge Pertuz y Edwin Borda</p>
+      </footer>
     </html>
   );
 }
