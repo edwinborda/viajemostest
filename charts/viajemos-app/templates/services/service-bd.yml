@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-bd
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: sql-server
+spec:
+  ports:
+    - protocol: TCP
+      port: 1433
+      targetPort: 1433
+  selector:
+    app: sql-server
+  type: {{ .Values.service.type }}

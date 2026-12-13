@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-book-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Release.Name }}-book-api
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-book-api
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-book-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: {{ .Release.Name }}-book-api
+          image: {{ .Values.image.repository }}/{{ .Release.Name }}-book-api:{{ .Values.image.tag }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: ConnectionStrings__conn
+              valueFrom:
+                configMapKeyRef:
+                  name: viajemos-config
+                  key: ConnectionStrings__conn

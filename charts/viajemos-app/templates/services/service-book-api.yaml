@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-book-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Release.Name }}-book-api
+spec:
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.port.bookApi }}
+      targetPort: {{ .Values.service.targetPort }}
+  selector:
+    app: {{ .Release.Name }}-book-api
+  type: {{ .Values.service.type }}
