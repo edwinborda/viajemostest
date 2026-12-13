@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: sql-server
+  name: {{.Release.Name}}-sql-server
   namespace: {{ .Values.namespace }}
   labels:
-    app: sql-server
+    app: {{.Release.Name}}-sql-server
 spec:
   containers:
     - name: sql-server

@@ -4,12 +4,12 @@ metadata:
   name: {{ .Release.Name }}-bd
   namespace: {{ .Values.namespace }}
   labels:
-    app: sql-server
+    app: {{.Release.Name}}-sql-server
 spec:
   ports:
     - protocol: TCP
       port: 1433
       targetPort: 1433
   selector:
-    app: sql-server
+    app: {{.Release.Name}}-sql-server
   type: {{ .Values.service.type }}
