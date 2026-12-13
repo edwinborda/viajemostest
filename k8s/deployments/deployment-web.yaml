@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: viajemos-test-web
-          image: ghcr.io/edwinborda/viajemostest/viajemos-test-web:9ba2c1b
+          image: ghcr.io/edwinborda/viajemostest/viajemos-test-web:c1c0df2
           ports:
             - containerPort: 8080
           env:
