@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   packages: write
+  actions: write
 
 jobs:
   backend:
@@ -122,6 +123,13 @@ jobs:
           git add charts/viajemos-app/values.yaml
           git commit -m "Update tags in Helm"
           git push
+      - name: Publish Helm chart
+        run: gh workflow run helm-publish.yml --ref ${{ github.ref }}
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+
+    
       
         
         

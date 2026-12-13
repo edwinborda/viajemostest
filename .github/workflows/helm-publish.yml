@@ -1,8 +1,9 @@
 name: Empaquetar y Subir Helm Chart
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ "master" ]
     paths:
       - 'charts/viajemos-app/**'
 
