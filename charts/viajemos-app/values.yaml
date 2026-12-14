@@ -17,7 +17,7 @@ image:
 resources:
   requests:
     cpu: 100M
-    memory: 512mi
+    memory: 512Mi
 
 # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
 service:
