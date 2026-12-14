@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: {{ .Release.Name }}-web
-          image: {{ .Values.image.repository }}{{ .Release.Name }}-web:{{ .Values.image.tag }}
+          image: {{ .Values.image.repository }}/{{ .Values.image.imagePrefix }}-web:{{ .Values.image.tag }}
           ports:
             - containerPort: {{ .Values.deployment.containerPort }}
           resources:

@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: {{ .Release.Name }}-apigateway
-          image: {{ .Values.image.repository }}/{{ .Release.Name }}-apigateway:{{ .Values.image.tag }}
+          image: {{ .Values.image.repository }}/{{ .Values.image.imagePrefix }}-apigateway:{{ .Values.image.tag }}
           ports:
             - containerPort: {{ .Values.deployment.containerPort }}
           resources:

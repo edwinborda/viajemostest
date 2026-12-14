@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: {{ .Release.Name }}-book-api
-          image: {{ .Values.image.repository }}/{{ .Release.Name }}-book-api:{{ .Values.image.tag }}
+          image: {{ .Values.image.repository }}/{{ .Values.image.imagePrefix }}-book-api:{{ .Values.image.tag }}
           ports:
             - containerPort: {{ .Values.deployment.containerPort }}
           resources:
