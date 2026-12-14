@@ -28,5 +28,5 @@ spec:
             - name: API_BASE_URL
               valueFrom:
                 configMapKeyRef:
-                  name: viajemos-config
+                  name: {{ .Release.Name }}-config
                   key: API_BASE_URL
