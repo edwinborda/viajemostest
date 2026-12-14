@@ -14,6 +14,11 @@ image:
   # Overrides the image tag whose default is the chart appVersion.
   tag: "9ba2c1b"
 
+resources:
+  requests:
+    cpu: 100M
+    memory: 512mi
+
 # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
 service:
   # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types

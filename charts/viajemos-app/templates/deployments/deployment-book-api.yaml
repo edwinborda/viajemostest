@@ -24,6 +24,10 @@ spec:
           image: {{ .Values.image.repository }}/{{ .Release.Name }}-book-api:{{ .Values.image.tag }}
           ports:
             - containerPort: {{ .Values.service.port }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
           env:
             - name: ConnectionStrings__conn
               valueFrom:

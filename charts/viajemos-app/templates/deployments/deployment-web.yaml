@@ -20,6 +20,10 @@ spec:
           image: {{ .Values.image.repository }}{{ .Release.Name }}-web:{{ .Values.image.tag }}
           ports:
             - containerPort: {{ .Values.service.port }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
           env:
             - name: API_BASE_URL
               valueFrom:

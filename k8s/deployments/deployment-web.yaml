@@ -22,7 +22,8 @@ spec:
             - containerPort: 8080
           resources:
             requests:
-              cpu: 150m
+              cpu: 100m
+              memory: 512mi
           env:
             - name: API_BASE_URL
               valueFrom:
