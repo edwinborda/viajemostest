@@ -19,7 +19,7 @@ deployment:
 
 resources:
   requests:
-    cpu: 100M
+    cpu: 100m
     memory: 512Mi
 
 # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
